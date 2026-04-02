@@ -1,35 +1,41 @@
-# 🏠 House Price Prediction (Linear Regression)
+# 🫀 Heart Disease Data Analysis
 
 ## 📌 Overview
-This project builds a **Machine Learning model** to predict house prices based on various features such as area, number of bedrooms, and other property-related attributes.
+This project performs an in-depth **Exploratory Data Analysis (EDA)** on a heart disease dataset to identify key factors that influence the presence of heart disease.
 
-The goal is to understand **how different factors influence house prices** and create a predictive model using **Linear Regression**.
+The main objective is to understand how variables like **age, cholesterol levels, chest pain type, resting blood pressure, and maximum heart rate** affect the likelihood of heart disease.
+
+This analysis helps uncover **data-driven insights** that can support early diagnosis and better healthcare decision-making.
 
 ---
 
 ## 📂 Dataset Information
-- **File:** `housing.csv`  
-- **Rows:** ~500+  
-- **Columns:** Multiple  
+- **File:** `heart.csv`  
+- **Rows:** 918  
+- **Columns:** 12  
 
 ### **Key Features:**
-- `area`
-- `bedrooms`
-- `bathrooms`
-- `stories`
-- `parking`
-- `price` (Target Variable)
+- `Age`  
+- `Sex`  
+- `ChestPainType`  
+- `RestingBP`  
+- `Cholesterol`  
+- `FastingBS`  
+- `RestingECG`  
+- `MaxHR`  
+- `ExerciseAngina`  
+- `Oldpeak`  
+- `ST_Slope`  
+- `HeartDisease` (Target Variable: 1 = Yes, 0 = No)
 
 ---
 
 ## 🛠️ Technologies Used
 - Python 🐍  
 - Pandas  
-- NumPy  
 - Matplotlib  
 - Seaborn  
-- Scikit-learn  
-- Jupyter Notebook  
+- Jupyter Notebook   
 
 ---
 
@@ -37,48 +43,77 @@ The goal is to understand **how different factors influence house prices** and c
 
 ### 1. Data Loading
 - Loaded dataset using Pandas  
-- Checked structure, shape, and data types  
+- Checked dataset shape, structure, and data types  
 
 ### 2. Data Cleaning
-- Checked for missing values  
-- Handled inconsistencies (if any)  
-- Converted categorical variables into numerical format (if required)  
+- Checked for missing or inconsistent values  
+- Handled zero/invalid values in:
+  - `Cholesterol`
+  - `RestingBP`  
+- Ensured proper data types for categorical and numerical columns  
 
 ### 3. Feature Engineering
-- Selected relevant features for prediction  
-- Encoded categorical variables  
-- Split data into:
-  - Training set  
-  - Testing set  
+- Converted `HeartDisease` from numeric to categorical:
+  ```python
+  HeartDisease → Yes / No
+  ```
+- Encoded categorical variables where required
 
 ---
 
-## 🤖 Model Building
+## 🔍 4. Exploratory Data Analysis (EDA)
 
-- Used **Linear Regression** algorithm  
-- Trained model on training data  
-- Predicted house prices on test data  
+**Performed analysis using:**
+- Value counts for categorical variables  
 
----
+- Pie charts for:
+  - Heart disease distribution  
+  - Chest pain types  
+  - Exercise-induced angina  
 
-## 📊 Model Evaluation
+- Bar plots for:
+  - Heart disease count  
+  - Gender-wise comparison  
 
-Evaluated model performance using:
+- Comparative analysis:
+  - Patients with vs without heart disease  
+  - Impact of chest pain type  
+  - Effect of exercise angina  
 
-- Mean Absolute Error (MAE)  
-- Mean Squared Error (MSE)  
-- R² Score  
-
-These metrics help in understanding the accuracy and reliability of the model.
+- Statistical summaries:
+  - Average age  
+  - Average cholesterol  
+  - Average maximum heart rate  
 
 ---
 
 ## 📊 Key Insights
 
-- 🏠 **Area is the most influential factor** in determining house prices  
-- 🛏️ More bedrooms and bathrooms generally increase price  
-- 🚗 Parking availability positively impacts price  
-- 📈 Strong linear relationship between features and price  
+- ❤️ **Age Factor:**  
+  Higher age groups show a greater likelihood of heart disease.
+
+- 🩺 **Chest Pain Type is Crucial:**  
+  Certain chest pain types are strongly associated with heart disease presence.
+
+- 🏃 **Heart Rate Impact:**  
+  Lower maximum heart rate is often observed in patients with heart disease.
+
+- ⚠️ **Exercise-Induced Angina:**  
+  Individuals experiencing angina during exercise are more likely to have heart disease.
+
+- 📉 **Cholesterol & Blood Pressure:**  
+  Abnormal levels contribute significantly to risk, though patterns may vary.
+
+---
+
+## 🧪 Hypothesis Testing
+
+The project explores hypotheses such as:
+
+- Whether age significantly affects heart disease occurrence  
+- The impact of cholesterol and blood pressure on heart health  
+- Relationship between exercise-induced angina and heart disease  
+- Differences in heart disease occurrence across gender  
 
 ---
 
@@ -86,14 +121,13 @@ These metrics help in understanding the accuracy and reliability of the model.
 
 The notebook includes:
 
-- Scatter plots 📉  
-- Regression plots 📈  
-- Heatmaps 🔥  
+- Pie charts 📊  
+- Bar graphs 📈  
+- Distribution plots 📉  
 
-These visualizations help in identifying relationships between variables and price trends.
+These visualizations help in understanding relationships between health indicators and heart disease.
 
 ---
-
 ## 🚀 How to Run
 
 ### 1. Clone the repository
